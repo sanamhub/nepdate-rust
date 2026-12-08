@@ -1,5 +1,4 @@
-//! Nepal's fiscal year, 1 Shrawan to the last day of Ashad, and its quarters (ALGORITHM §8b,
-//! D-08).
+//! Nepal's fiscal year, 1 Shrawan to the last day of Ashad, and its quarters (ALGORITHM §8b).
 
 use core::fmt;
 
@@ -205,7 +204,7 @@ impl fmt::Display for FiscalLabel {
     }
 }
 
-/// A quarter of the fiscal year: Q1 is Shrawan to Ashoj, Q4 is Baishakh to Ashad (D-08).
+/// A quarter of the fiscal year: Q1 is Shrawan to Ashoj, Q4 is Baishakh to Ashad.
 ///
 /// ```
 /// use nepdate::{Month, Quarter};

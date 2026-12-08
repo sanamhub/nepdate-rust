@@ -1,4 +1,4 @@
-//! `NepaliDate`, a valid BS date in the supported range (ADR-0004 §2).
+//! `NepaliDate`, a valid BS date in the supported range.
 
 use core::fmt;
 use core::ops::Sub;
@@ -11,7 +11,7 @@ use crate::civil::greg_month_length;
 use crate::{DateDiff, DateOrder, Error, GregorianDate, Lang, Month, Separator, Weekday};
 
 /// `round(2^22 / (109_212 / 3_588))`: multiplying a serial by this and shifting right by 22
-/// estimates its month index to within one (ADR-0004 §4, tested below).
+/// estimates its month index to within one (tested below).
 const EST_MUL: u64 = 137_797;
 
 /// A valid Bikram Sambat date from 1901-01-01 to 2199-12-30.
@@ -162,7 +162,7 @@ impl NepaliDate {
         month_length(self.year, self.month.number())
     }
 
-    /// The length of this date's BS year, 364 to 367 days (D-12).
+    /// The length of this date's BS year, 364 to 367 days.
     ///
     /// This is the sum of the twelve month lengths. It is not the Gregorian leap year of the AD
     /// date, which changes in the middle of a BS year.
@@ -259,7 +259,7 @@ impl NepaliDate {
     }
 
     /// The date `s` days after BS 1901-01-01: an estimate of the month plus at most one
-    /// correction (ADR-0004 §4), no loop and no search.
+    /// correction, no loop and no search.
     // SAFETY-OF-INDEX: s <= MAX_SERIAL keeps the estimate in 0..=3587 (tested for every serial),
     // and the correction moves it by one inside 0..MONTHS, so i and i + 1 index MONTH_INFO.
     #[allow(clippy::indexing_slicing, clippy::cast_possible_truncation)]
@@ -405,7 +405,7 @@ impl NepaliDate {
         Self::from_serial(s).ok()
     }
 
-    /// Days from `self` to `other`: positive when `other` is later (D-07).
+    /// Days from `self` to `other`: positive when `other` is later.
     ///
     /// ```
     /// use nepdate::NepaliDate;
@@ -436,7 +436,7 @@ impl From<NepaliDate> for GregorianDate {
 impl Sub for NepaliDate {
     type Output = DateDiff;
 
-    /// `self - other`: positive when `self` is later (D-07).
+    /// `self - other`: positive when `self` is later.
     ///
     /// The named method [`NepaliDate::days_until`] answers the other question, `other - self`,
     /// and is not interchangeable with this operator.

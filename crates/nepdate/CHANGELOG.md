@@ -12,7 +12,7 @@ All notable changes to `nepdate` are recorded here. The format follows
   `today_in`, `is_today`, `is_yesterday`, `is_tomorrow` and the range `current_*` factories keep
   their names and take or return the jiff 1 types. Migration: move your own `jiff` dependency to
   `"1"` so both crates share the same `Date` and `TimeZone` types, and follow the jiff 1.0
-  changelog for your own code (for example `Zoned` is now `ZonedDateTime`). See ADR-0023.
+  changelog for your own code (for example `Zoned` is now `ZonedDateTime`).
 
 ### Changed
 
@@ -23,13 +23,13 @@ All notable changes to `nepdate` are recorded here. The format follows
 
 ### Changed
 
-- The API is stable from 1.0 (hub ADR-0009). No code change in this crate; released with the family on the 1.0 line.
+- The API is stable from 1.0. No code change in this crate; released with the family on the 1.0 line.
 
 ## [0.2.0-rc.1] - 2026-11-03
 
 ### Added
 
-- `NepaliDate::year_length`, the length of the BS year from 364 to 367 days (D-12).
+- `NepaliDate::year_length`, the length of the BS year from 364 to 367 days.
 - `NepaliDate::from_ymd_int` and `to_ymd_int`, the `YYYYMMDD` integer form.
 - `NepaliDate::try_parse` and `try_parse_lenient`, named non-throwing parsers.
 - `NepaliDate::is_today`, `is_yesterday` and `is_tomorrow`, each with an explicit time zone.

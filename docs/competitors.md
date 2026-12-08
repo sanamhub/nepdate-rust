@@ -1,7 +1,7 @@
 # Other Rust crates for the Bikram Sambat calendar
 
 Checked 2026-11-02 against the crates.io search API, each crate's metadata, GitHub and the crate
-sources. The selection follows [`shared/spec/BENCHMARK.md`](../shared/spec/BENCHMARK.md) section 7.
+sources. The selection follows the hub's [benchmark protocol](../shared/spec/BENCHMARK.md) section 7.
 Usage is crates.io's recent downloads (90 days), read from the crates.io API on 2026-11-02. The bar
 is 1,000 recent downloads, first release at least 12 months before 2026-11-02, a release or commit
 in the last 36 months, a license, not archived or deprecated, and a build on the current toolchain.

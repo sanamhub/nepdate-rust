@@ -1,9 +1,8 @@
-# `nepdate` and `nepdate-patro`: public API (0.1)
+# `nepdate` and `nepdate-patro`: public API
 
-This is the public surface of both crates for 0.1. A new public item needs a spec change, an ADR,
-and a line in this file. Semantics refer to `shared/spec/ALGORITHM.md`, `FORMATTING.md`,
-`PARSING.md` and `PATRO.md` (same folder). Conventions: ADR-0007. Features: ADR-0005 and
-ADR-0011. Why the patro is a separate crate: ADR-0005 and hub ADR-0004.
+This is the public surface of both crates. Behaviour follows the hub's
+[specification](https://github.com/sanamhub/nepdate/tree/main/spec). The patro is a separate crate
+so that a program that only converts dates carries no almanac data.
 
 The crate is `#![no_std]`. The default `std` feature turns on `alloc`, heap-using helpers and
 `std::error::Error` through `core::error::Error`. The `serde`, `chrono` and `jiff` features are
@@ -107,7 +106,7 @@ impl From<NepaliDate> for GregorianDate {}
 impl Sub for NepaliDate { type Output = DateDiff; }   // this - other
 ```
 
-The clock methods are gated by `jiff` (jiff 1.x, ADR-0023) because the crate carries no time
+The clock methods are gated by `jiff` (jiff 1.x) because the crate carries no time
 zone database. `today()` uses `Asia/Kathmandu` or a fixed UTC+05:45 when the database lacks it.
 `today_in` takes an explicit zone; the three relative predicates take the same explicit zone and
 return `false` when the clock is outside the supported range. `Now` is not a separate member: it
@@ -124,7 +123,7 @@ Ok::<(), nepdate::Error>(())
 
 Comparison and equality use `PartialEq`, `Eq`, `PartialOrd`, `Ord` and `Hash`. The operator `-`
 returns a `DateDiff` in the C# direction, `this - other`; the named `days_until` keeps the
-opposite direction, `other - this` (D-07).
+opposite direction, `other - this`.
 
 ## 2. Conversion and serialization
 
@@ -186,7 +185,7 @@ Rust has no function overloading, so the string form has its own name. The resul
 ordered batch. C# `useParallel` and `batchSize` do not cross into this API.
 
 `serde` is behind the `serde` feature: one string, `"YYYY-MM-DD"`, on the way in and out. The
-object form, Newtonsoft, XML and the converter type are not ported (D-11).
+object form, Newtonsoft, XML and the converter type are not ported.
 
 ```rust
 #[cfg(feature = "serde")]
@@ -213,7 +212,7 @@ assert_eq!(date.days_until(NepaliDate::MAX), 109_211 - 105);
 Ok::<(), nepdate::Error>(())
 ```
 
-Months and days are integers (D-02, D-03). A relative overflow either clamps to the target
+Months and days are integers. A relative overflow either clamps to the target
 month's last day or spills into the next month. `AddYears` is `12 * years` with the same choice.
 
 `days_until(other)` is `other - self`. `date - other` is `self - other` and returns `DateDiff`.
@@ -323,9 +322,9 @@ are the option values used by the formatters above.
 ## 5. Parsing
 
 Strict parsing accepts year, month and day in that order, separated by `- / . _ \ space | ।`.
-It accepts ASCII and Devanagari digits, mixed, with at most four digits per group (D-05). Lenient
+It accepts ASCII and Devanagari digits, mixed, with at most four digits per group. Lenient
 parsing adds day-month-year order, month names, `,`, era markers and the words `गते` and `मिति`;
-it never guesses, so an ambiguous order or a two-digit year fails (D-06).
+it never guesses, so an ambiguous order or a two-digit year fails.
 
 ```rust
 use nepdate::{Error, NepaliDate, ParseErrorKind};
@@ -452,7 +451,7 @@ impl FusedIterator for DatesWithInterval {}
 
 `Intersect` returns `None` when the ranges do not overlap. At 2199-12-30 the day iterators stop
 after the last date, the splits return their last piece, and `is_adjacent_to` returns `false`
-instead of throwing (D-16).
+instead of throwing.
 
 ## 7. Fiscal year
 
@@ -490,7 +489,7 @@ impl FiscalLabel { pub fn write_to<W: core::fmt::Write + ?Sized>(&self, out: &mu
 ```
 
 The C# `yearOffset` instance methods and the static `(fiscalYear, month)` quarter helpers are not
-ported; the fiscal-year value and its quarter range cover them (D-08).
+ported; the fiscal-year value and its quarter range cover them.
 
 ## 8. Patro
 

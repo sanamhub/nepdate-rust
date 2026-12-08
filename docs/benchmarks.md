@@ -1,6 +1,6 @@
 # Benchmarks
 
-B1 to B8 of [`shared/spec/BENCHMARK.md`](../shared/spec/BENCHMARK.md), measured with the
+B1 to B8 of the hub's [benchmark protocol](../shared/spec/BENCHMARK.md), measured with the
 `benches/nepdate-bench` criterion harness on the reference machine. Rust has no mature competitor
 that passes [`docs/competitors.md`](competitors.md), so this run reports this port only.
 
@@ -35,7 +35,7 @@ cargo xtask bench
 
 `xtask` runs, in order and one at a time, each pinned to logical CPU 2: the `alloc` binary and the
 criterion bench. The bench crate uses the workspace release profile (`lto = "fat"`,
-`codegen-units = 1`, the settings ADR-0004 measured with). criterion settings are warm-up 3 s,
+`codegen-units = 1`, the settings the targets were measured with). criterion settings are warm-up 3 s,
 measurement 5 s, 100 samples and `Throughput::Elements(64)`, so the report is time per single
 operation (iteration time / 64).
 
@@ -50,7 +50,7 @@ by 64. Bytes/op come from the `alloc` binary (a counting `#[global_allocator]`, 
 the 64 inputs). B5 has two rows: the allocation-free `write_to` and, for comparison, `to_string`,
 which allocates.
 
-| ID | Operation | nepdate ns/op | std ns | bytes/op | ADR-0004 target ns/op |
+| ID | Operation | nepdate ns/op | std ns | bytes/op | Target ns/op |
 |---|---|---:|---:|---:|---:|
 | B1 | BS to AD | 2.95 | 0.08 | 0 | ≤ 8 |
 | B2 | AD to BS | 3.89 | 0.26 | 0 | ≤ 8 |
@@ -62,7 +62,7 @@ which allocates.
 | B7 | patro info of a day | 3.42 | 0.13 | 0 | ≤ 10 |
 | B8 | patro month grid | 219.14 | 15.18 | 0 | ≤ 250 |
 
-All ADR-0004 targets are met, including B8 at 219.14 ns against 250 ns and B6 at 13.07 ns against
+All targets are met, including B8 at 219.14 ns against 250 ns and B6 at 13.07 ns against
 20 ns.
 
 The comparison with C# NepDate, the original library, and the target check from `spec/BENCHMARK.md` section 6 are in the hub: [performance page](https://nepdate.com/docs/project/performance/).

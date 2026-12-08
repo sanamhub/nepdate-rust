@@ -1,4 +1,4 @@
-//! `NepaliDateRange`, an inclusive span of days, and its iterators (D-01, D-16).
+//! `NepaliDateRange`, an inclusive span of days, and its iterators.
 
 use core::cmp::{max, min};
 use core::fmt;
@@ -78,7 +78,7 @@ impl NepaliDateRange {
         Ok(Self::new_unchecked(first, first.last_day_of_month()))
     }
 
-    /// Every day of one BS year, Baishakh 1 to the last day of Chaitra (364 to 367 days, D-12).
+    /// Every day of one BS year, Baishakh 1 to the last day of Chaitra (364 to 367 days).
     ///
     /// # Errors
     ///
@@ -226,7 +226,7 @@ impl NepaliDateRange {
 
     /// Whether one range starts the day after the other ends.
     ///
-    /// `false` at the edges of the supported range, where the next day does not exist (D-16).
+    /// `false` at the edges of the supported range, where the next day does not exist.
     ///
     /// ```
     /// use nepdate::{NepaliDate, NepaliDateRange};

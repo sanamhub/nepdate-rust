@@ -1,6 +1,6 @@
 //! Day, month and year arithmetic (ALGORITHM §8) and the calendar breakdown between two dates
 //! (ALGORITHM §8a). Every operation goes through the serial day or the month index, so nothing
-//! loops over days or months (ADR-0004 §4).
+//! loops over days or months.
 
 use crate::calendar::{MAX_SERIAL, MIN_YEAR, MONTHS, month_length};
 use crate::{Error, Month, NepaliDate};
@@ -53,7 +53,7 @@ pub struct DateDiff {
 }
 
 impl NepaliDate {
-    /// The date `days` days later, or earlier for a negative `days` (D-03).
+    /// The date `days` days later, or earlier for a negative `days`.
     ///
     /// # Errors
     ///
@@ -79,7 +79,7 @@ impl NepaliDate {
         Self::from_serial(s)
     }
 
-    /// The date `months` months later, or earlier for a negative `months` (ALGORITHM §8, D-02).
+    /// The date `months` months later, or earlier for a negative `months` (ALGORITHM §8).
     ///
     /// When the day doesn't exist in the target month, `overflow` decides: [`MonthOverflow::Clamp`]
     /// gives the month's last day, [`MonthOverflow::Overflow`] carries into the next month.

@@ -1,4 +1,4 @@
-//! Feature `serde`: a `NepaliDate` is the string `"YYYY-MM-DD"` (ADR-0005, D-11).
+//! Feature `serde`: a `NepaliDate` is the string `"YYYY-MM-DD"`.
 
 use core::fmt;
 

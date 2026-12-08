@@ -1,4 +1,4 @@
-//! Calendar tables (ADR-0004 §3). Only `PACKED_YEARS` is generated; the three run-time tables
+//! Calendar tables. Only `PACKED_YEARS` is generated; the three run-time tables
 //! below are `static`s whose initialisers are `const fn` calls, so the compiler computes them and
 //! stores them in read-only data. Nothing runs at start-up.
 //!

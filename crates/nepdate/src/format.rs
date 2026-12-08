@@ -1,4 +1,4 @@
-//! Formatter values (FORMATTING §2 to §5, ADR-0004 §5).
+//! Formatter values (FORMATTING §2 to §5).
 //!
 //! Each formatter is a small `Copy` value that remembers what to write. `write_to` writes
 //! `&'static str` pieces (names, separators, one digit at a time) or slices of the caller's
@@ -589,7 +589,7 @@ impl NepaliDate {
 
     /// The date written by `pattern` (FORMATTING §5): `G`, `g`, `d`, `D`, `s` or a custom
     /// pattern of `y`, `M` and `d` runs, quoted text and `\` escapes. Digits and names follow
-    /// `lang` (D-15); literal text is copied unchanged.
+    /// `lang`; literal text is copied unchanged.
     ///
     /// ```
     /// use nepdate::{Lang, NepaliDate};
