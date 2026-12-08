@@ -1,4 +1,4 @@
-//! Feature `chrono`: conversions between `NepaliDate` and `chrono::NaiveDate` (ADR-0005).
+//! Feature `chrono`: conversions between `NepaliDate` and `chrono::NaiveDate`.
 
 use chrono::{Datelike, NaiveDate};
 

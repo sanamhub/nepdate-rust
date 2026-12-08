@@ -1,5 +1,5 @@
 //! Feature `jiff`: conversions between `NepaliDate` and `jiff::civil::Date`, and today's date
-//! (ADR-0011, `docs/API.md`).
+//! (`docs/API.md`).
 
 use jiff::Timestamp;
 use jiff::civil::Date;

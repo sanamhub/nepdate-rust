@@ -8,7 +8,7 @@ use core::str::FromStr;
 
 use crate::{Error, NepaliDate, ParseErrorKind};
 
-/// The digit at `i` and its length in bytes: an ASCII digit, or a Devanagari digit (D-05).
+/// The digit at `i` and its length in bytes: an ASCII digit, or a Devanagari digit.
 fn digit_at(b: &[u8], i: usize) -> Option<(u32, usize)> {
     match *b.get(i)? {
         c @ b'0'..=b'9' => Some((u32::from(c - b'0'), 1)),
@@ -87,7 +87,7 @@ impl FromStr for NepaliDate {
     type Err = Error;
 
     /// Strict parsing (PARSING §1): year, month and day in that order, in ASCII or Devanagari
-    /// digits (D-05), separated by any of `- / . _ \ space । |`.
+    /// digits, separated by any of `- / . _ \ space । |`.
     ///
     /// # Errors
     ///
@@ -408,7 +408,7 @@ impl NepaliDate {
     /// Lenient parsing for text typed by people (PARSING §2): everything strict parsing accepts,
     /// plus day-month-year order, month names in English or Nepali, `,` as a separator, and the
     /// era markers `BS`, `VS`, `बि.सं.` and the words `गते`, `मिति`. It never guesses: a 2-digit
-    /// year or an order it can't tell gives [`ParseErrorKind::Ambiguous`] (D-06).
+    /// year or an order it can't tell gives [`ParseErrorKind::Ambiguous`].
     ///
     /// # Errors
     ///

@@ -6,10 +6,10 @@
 
 <p align="center">
   <a href="https://github.com/sanamhub/nepdate-rust/actions/workflows/ci.yml"><img src="https://github.com/sanamhub/nepdate-rust/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://crates.io/crates/nepdate"><img src="https://img.shields.io/crates/v/nepdate?include_prereleases&logo=rust&label=nepdate" alt="nepdate on crates.io"></a>
-  <a href="https://crates.io/crates/nepdate-patro"><img src="https://img.shields.io/crates/v/nepdate-patro?include_prereleases&logo=rust&label=nepdate-patro" alt="nepdate-patro on crates.io"></a>
+  <a href="https://crates.io/crates/nepdate"><img src="https://img.shields.io/crates/v/nepdate?logo=rust&label=nepdate" alt="nepdate on crates.io"></a>
+  <a href="https://crates.io/crates/nepdate-patro"><img src="https://img.shields.io/crates/v/nepdate-patro?logo=rust&label=nepdate-patro" alt="nepdate-patro on crates.io"></a>
   <a href="https://docs.rs/nepdate"><img src="https://img.shields.io/docsrs/nepdate?logo=docsdotrs" alt="docs.rs"></a>
-  <a href="https://github.com/sanamhub/nepdate-rust/blob/main/docs/adr/README.md"><img src="https://img.shields.io/badge/MSRV-1.85-informational" alt="MSRV 1.85"></a>
+  <a href="#install"><img src="https://img.shields.io/badge/MSRV-1.85-informational" alt="MSRV 1.85"></a>
   <a href="https://github.com/sanamhub/nepdate-rust/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
 </p>
 
@@ -36,7 +36,7 @@ fn main() -> Result<(), nepdate::Error> {
 
 It prints `Shrawan 15, 2081`.
 
-The API is listed in [docs/API.md](https://github.com/sanamhub/nepdate-rust/blob/main/docs/API.md) and is stable from 1.0 ([ADR-0009](https://github.com/sanamhub/nepdate/blob/main/docs/adr/0009-what-1.0-promises.md)). Tithi, public holidays and events are informational, not an official calendar.
+The API is listed in [docs/API.md](https://github.com/sanamhub/nepdate-rust/blob/main/docs/API.md) and is stable from 1.0. Tithi, public holidays and events are informational, not an official calendar.
 
 ## Install
 
@@ -314,7 +314,7 @@ docs/                  API, ADRs, design notes, benchmarks and runbooks
 
 The same calendar, with the same answers, for [C#](https://github.com/RajuPrasai/NepDate), [TypeScript](https://github.com/sanamhub/nepdate-typescript), [Python](https://github.com/sanamhub/nepdate-python), [PHP](https://github.com/sanamhub/nepdate-php), [Java](https://github.com/sanamhub/nepdate-java), [Dart](https://github.com/sanamhub/nepdate-dart), [Kotlin](https://github.com/sanamhub/nepdate-kotlin), [Go](https://github.com/sanamhub/nepdate-go), [Swift](https://github.com/sanamhub/nepdate-swift), [C++](https://github.com/sanamhub/nepdate-cpp), [C](https://github.com/sanamhub/nepdate-c), [Ruby](https://github.com/sanamhub/nepdate-ruby), [Zig](https://github.com/sanamhub/nepdate-zig). Every library is listed at [nepdate.com](https://nepdate.com/).
 
-For people rather than code: [MitiBar](https://nepdate.com/mitibar/) puts today's date on the Windows, macOS and Linux desktop, [patro.nepdate.com](https://patro.nepdate.com/) is the calendar on the web, and NepDate for Android and iOS is coming soon.
+For people rather than code: [MitiBar](https://nepdate.com/mitibar/) puts today's date on the Windows, macOS and Linux desktop, [patro.nepdate.com](https://patro.nepdate.com/) is the calendar on the web, and the [nepdate command-line tool](https://nepdate.com/cli/) and NepDate for Android and iOS are coming soon.
 <!-- family:end -->
 
 ## Credits and license

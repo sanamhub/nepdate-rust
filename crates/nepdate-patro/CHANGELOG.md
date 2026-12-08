@@ -11,7 +11,7 @@ No changes in this crate since 1.0.0-rc.1; released with `nepdate` 1.0.0 to keep
 ## [1.0.0-rc.1] - 2026-11-04
 
 No changes in this crate; released with `nepdate` 1.0.0-rc.1 to keep both crates on one version.
-The API is stable from 1.0 (hub ADR-0009).
+The API is stable from 1.0.
 
 ## [0.2.0-rc.1] - 2026-11-03
 

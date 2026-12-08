@@ -16,7 +16,7 @@ crate: tithi, the Nepal public holiday flag and events for each Bikram Sambat da
 heap allocation, no `unsafe`. Every lookup is O(1) over per-day tables compiled into the crate,
 and every name is a `&'static str`.
 
-> **Status:** 1.0.0. The API is stable from 1.0 (hub ADR-0009). Holiday data is informational,
+> **Status:** 1.0.0. The API is stable from 1.0. Holiday data is informational,
 > not an official calendar.
 
 ## Quick start

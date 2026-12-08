@@ -1,4 +1,4 @@
-//! The one error type of the crate (ADR-0007).
+//! The one error type of the crate.
 
 use core::fmt;
 

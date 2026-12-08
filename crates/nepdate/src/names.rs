@@ -1,5 +1,5 @@
 //! Language, month and weekday names (FORMATTING §1). Names are exactly the C# strings; the short
-//! forms are new (D-04).
+//! forms are new.
 
 use crate::Error;
 use crate::format::Digits;
@@ -169,7 +169,7 @@ impl Month {
         }
     }
 
-    /// The short name: three letters in English (`Asa`, `Aso`, D-04), the full name in Nepali.
+    /// The short name: three letters in English (`Asa`, `Aso`), the full name in Nepali.
     ///
     /// ```
     /// use nepdate::{Lang, Month};
